@@ -1,0 +1,1266 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COFFEE HOUSE | Taste The Moment</title>
+<meta name="description" content="Coffee House - Thưởng thức cà phê nguyên chất trong không gian ấm áp.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --dark: #24180f;
+    --brown: #573821;
+    --gold: #c69a64;
+    --cream: #f8f3eb;
+    --white: #fff;
+    --muted: #82766a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.topbar {
+    background: var(--dark);
+    color: #e9d7c0;
+    text-align: center;
+    padding: 9px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(36,24,15,.96);
+    backdrop-filter: blur(12px);
+    color: white;
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #e5bd8b;
+    white-space: nowrap;
+}
+
+.logo span {
+    display: block;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 8px;
+    letter-spacing: 4px;
+    color: white;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    color: #eee2d5;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.cart-button {
+    border: 1px solid var(--gold);
+    color: white;
+    background: transparent;
+    padding: 10px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cart-count {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 2px 7px;
+    border-radius: 50%;
+    margin-left: 4px;
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(25,15,9,.88), rgba(25,15,9,.15)),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1800")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 680px;
+    padding: 90px 0;
+}
+
+.eyebrow {
+    color: #e2b982;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 78px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #dfb77f;
+}
+
+.hero p {
+    max-width: 520px;
+    color: #eee1d4;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 27px;
+    background: var(--gold);
+    color: var(--dark);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: transparent;
+    color: white;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 15px 27px;
+    border: 1px solid #e4c59f;
+    color: white;
+    margin-left: 10px;
+    font-size: 13px;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-heading small {
+    color: #a77b4b;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.about-text p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.features {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.feature {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feature span {
+    color: #a77b4b;
+    margin-right: 7px;
+}
+
+.menu-section {
+    background: #eee5d9;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid #bca78e;
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: var(--brown);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--brown);
+    color: white;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    overflow: hidden;
+    border-radius: 5px;
+    transition: .3s;
+    box-shadow: 0 5px 20px #3b241310;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px #3b241325;
+}
+
+.product img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product:hover img {
+    transform: scale(1.04);
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-info small {
+    color: #a77b4b;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.product-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 9px 0;
+}
+
+.product-info p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    gap: 10px;
+}
+
+.price {
+    color: #9a642f;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.add-btn {
+    border: 0;
+    background: var(--brown);
+    color: white;
+    padding: 11px 14px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.add-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.origin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.origin-card {
+    border: 1px solid #e1d4c4;
+    padding: 30px;
+    text-align: center;
+    background: white;
+}
+
+.origin-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.origin-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.origin-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.origin-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+.gallery {
+    background: var(--dark);
+    color: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.gallery .section-heading p {
+    color: #c5b7a8;
+}
+
+.cart-section {
+    background: #eee5d9;
+}
+
+.cart-box {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 5px;
+}
+
+.cart-empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee3d5;
+    padding: 15px 0;
+    gap: 12px;
+}
+
+.cart-item strong {
+    font-size: 13px;
+}
+
+.cart-item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.quantity-controls button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: #eee5d9;
+    cursor: pointer;
+}
+
+.remove-btn {
+    color: #a34232;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.total {
+    text-align: right;
+    padding-top: 25px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.order-form {
+    max-width: 850px;
+    background: white;
+    padding: 30px;
+    margin: 25px auto 0;
+    border-radius: 5px;
+}
+
+.order-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd0c0;
+    border-radius: 3px;
+    outline: none;
+    background: #fffdfb;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.submit-btn {
+    width: 100%;
+    border: 0;
+    padding: 16px;
+    background: var(--brown);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.order-message {
+    display: none;
+    padding: 18px;
+    margin-top: 20px;
+    background: #eaf4e9;
+    color: #285a2d;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.review {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border: 1px solid #eadbca;
+}
+
+.stars {
+    color: #bd8849;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.review p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.review strong {
+    display: block;
+    margin-top: 20px;
+}
+
+.contact {
+    background: #382419;
+    color: white;
+    text-align: center;
+}
+
+.contact p {
+    color: #e5d6c7;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.contact .section-heading p {
+    color: #d7c4af;
+}
+
+footer {
+    background: #1b110b;
+    color: #c9b7a4;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #dfb77f;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 200;
+    background: var(--dark);
+    color: white;
+    padding: 15px 22px;
+    border-left: 4px solid var(--gold);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .3s;
+    pointer-events: none;
+    font-size: 13px;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:850px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 25px;
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero-content {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .btn-outline {
+        margin: 12px 0 0;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .about-grid,
+    .origin-grid,
+    .menu-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .product img {
+        height: 230px;
+    }
+
+    .gallery-grid img {
+        height: 230px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .cart-box,
+    .order-form {
+        padding: 20px 15px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    ✦ COFFEE HOUSE — MỘT TÁCH CÀ PHÊ, MỘT KHOẢNH KHẮC BÌNH YÊN ✦
+</div>
+
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">
+            COFFEE HOUSE
+            <span>TASTE THE MOMENT</span>
+        </a>
+
+        <nav>
+            <a href="#home">Trang chủ</a>
+            <a href="#about">Câu chuyện</a>
+            <a href="#menu">Thực đơn</a>
+            <a href="#origin">Nguyên liệu</a>
+            <a href="#contact">Liên hệ</a>
+        </nav>
+
+        <button class="cart-button" onclick="goToCart()">
+            🛒 Giỏ hàng <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="eyebrow">WELCOME TO COFFEE HOUSE</div>
+            <h1>Đánh thức<br><span>mọi giác quan</span></h1>
+            <p>
+                Không chỉ là một tách cà phê.
+                Đó là hương thơm, cảm xúc và những
+                khoảnh khắc tuyệt vời được tạo nên
+                từ sự tận tâm trong từng thức uống.
+            </p>
+            <a href="#menu" class="btn">KHÁM PHÁ THỰC ĐƠN</a>
+            <a href="#about" class="btn-outline">CÂU CHUYỆN CỦA CHÚNG TÔI</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container about-grid">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900" alt="Không gian quán cà phê">
+        </div>
+
+        <div class="about-text">
+            <div class="eyebrow">OUR STORY</div>
+            <h2>Nơi những điều giản dị trở nên đặc biệt</h2>
+            <p>
+                Coffee House được xây dựng với mong muốn
+                mang đến một không gian thưởng thức cà phê
+                ấm áp, nơi mỗi khách hàng đều có thể tìm
+                thấy một chút bình yên giữa nhịp sống bận rộn.
+            </p>
+            <p>
+                Chúng tôi chú trọng hương vị, chất lượng
+                nguyên liệu và trải nghiệm trong từng lần
+                phục vụ khách hàng.
+            </p>
+
+            <div class="features">
+                <div class="feature"><span>✦</span> Hương vị thơm ngon</div>
+                <div class="feature"><span>✦</span> Không gian ấm áp</div>
+                <div class="feature"><span>✦</span> Phục vụ tận tâm</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section menu-section" id="menu">
+    <div class="container">
+        <div class="section-heading">
+            <small>OUR MENU</small>
+            <h2>Thực đơn đặc biệt</h2>
+            <p>Chọn hương vị yêu thích của bạn</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterMenu('all',this)">Tất cả</button>
+            <button class="filter-btn" onclick="filterMenu('coffee',this)">Cà phê</button>
+            <button class="filter-btn" onclick="filterMenu('tea',this)">Trà</button>
+            <button class="filter-btn" onclick="filterMenu('milk',this)">Đồ uống khác</button>
+        </div>
+
+        <div class="menu-grid">
+
+            <article class="product" data-category="coffee">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700" alt="Cà phê sữa">
+                <div class="product-info">
+                    <small>BEST SELLER</small>
+                    <h3>Cà phê sữa</h3>
+                    <p>Cà phê đậm đà kết hợp cùng vị sữa thơm béo.</p>
+                    <div class="product-bottom">
+                        <span class="price">25.000đ</span>
+                        <button class="add-btn" onclick="addToCart('Cà phê sữa',25000)">+ Thêm món</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-category="coffee">
+                <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=700" alt="Latte">
+                <div class="product-info">
+                    <small>POPULAR</small>
+                    <h3>Latte</h3>
+                    <p>Espresso kết hợp sữa tạo nên hương vị dịu nhẹ.</p>
+                    <div class="product-bottom">
+                        <span class="price">35.000đ</span>
+                        <button class="add-btn" onclick="addToCart('Latte',35000)">+ Thêm món</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-category="coffee">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700" alt="Americano">
+                <div class="product-info">
+                    <small>CLASSIC</small>
+                    <h3>Americano</h3>
+                    <p>Hương cà phê nguyên bản, thanh nhẹ và tinh tế.</p>
+                    <div class="product-bottom">
+                        <span class="price">30.000đ</span>
+                        <button class="add-btn" onclick="addToCart('Americano',30000)">+ Thêm món</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-category="tea">
+                <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700" alt="Trà sữa">
+                <div class="product-info">
+                    <small>FAVORITE</small>
+                    <h3>Trà sữa</h3>
+                    <p>Vị trà thơm dịu kết hợp sữa béo nhẹ.</p>
+                    <div class="product-bottom">
+                        <span class="price">30.000đ</span>
+                        <button class="add-btn" onclick="addToCart('Trà sữa',30000)">+ Thêm món</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-category="tea">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700" alt="Trà chanh">
+                <div class="product-info">
+                    <small>FRESH</small>
+                    <h3>Trà chanh</h3>
+                    <p>Vị chua ngọt tươi mát, thích hợp ngày nắng.</p>
+                    <div class="product-bottom">
+                        <span class="price">25.000đ</span>
+                        <button class="add-btn" onclick="addToCart('Trà chanh',25000)">+ Thêm món</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-category="milk">
+                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700" alt="Matcha latte">
+                <div class="product-info">
+                    <small>SPECIAL</small>
+                    <h3>Matcha Latte</h3>
+                    <p>Hương trà xanh hòa quyện cùng sữa thơm dịu.</p>
+                    <div class="product-bottom">
+                        <span class="price">38.000đ</span>
+                        <button class="add-btn" onclick="addToCart('Matcha Latte',38000)">+ Thêm món</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="origin">
+    <div class="container">
+        <div class="section-heading">
+            <small>OUR INGREDIENTS</small>
+            <h2>Chất lượng từ nguồn gốc</h2>
+            <p>Chúng tôi trân trọng từng nguyên liệu tạo nên hương vị</p>
+        </div>
+
+        <div class="origin-grid">
+            <div class="origin-card">
+                <div class="origin-icon">☕</div>
+                <h3>Hạt cà phê</h3>
+                <p>
+                    Có thể lựa chọn cà phê từ các vùng trồng
+                    nổi tiếng như Đắk Lắk, Lâm Đồng.
+                    Ưu tiên thông tin vùng trồng và nhà cung cấp rõ ràng.
+                </p>
+            </div>
+
+            <div class="origin-card">
+                <div class="origin-icon">🥛</div>
+                <h3>Sữa tươi</h3>
+                <p>
+                    Lựa chọn sản phẩm từ nhà cung cấp có
+                    thông tin xuất xứ, thành phần và hạn
+                    sử dụng được công bố rõ ràng.
+                </p>
+            </div>
+
+            <div class="origin-card">
+                <div class="origin-icon">🍃</div>
+                <h3>Trà tự nhiên</h3>
+                <p>
+                    Chọn nguồn trà có thông tin vùng nguyên liệu,
+                    quy trình bảo quản và chất lượng
+                    phù hợp với từng thức uống.
+                </p>
+            </div>
+        </div>
+
+        <p class="origin-note">
+            Lưu ý: Đây là nội dung giới thiệu mẫu.
+            Hãy cập nhật nguồn cung cấp thực tế và chứng từ xác minh trước khi công bố.
+        </p>
+    </div>
+</section>
+
+<section class="section gallery">
+    <div class="container">
+        <div class="section-heading">
+            <small>OUR SPACE</small>
+            <h2>Không gian Coffee House</h2>
+            <p>Một góc nhỏ để tận hưởng những điều tuyệt vời</p>
+        </div>
+
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800" alt="Không gian quán">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700" alt="Góc thưởng thức cà phê">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700" alt="Pha chế cà phê">
+        </div>
+    </div>
+</section>
+
+<section class="section cart-section" id="cart">
+    <div class="container">
+        <div class="section-heading">
+            <small>YOUR ORDER</small>
+            <h2>Giỏ hàng của bạn</h2>
+            <p>Kiểm tra thức uống trước khi đặt hàng</p>
+        </div>
+
+        <div class="cart-box">
+            <div id="cartItems">
+                <div class="cart-empty">Giỏ hàng đang trống. Hãy chọn món trong thực đơn nhé!</div>
+            </div>
+
+            <div class="total" id="cartTotal">Tổng tiền: 0đ</div>
+        </div>
+
+        <form class="order-form" id="orderForm">
+            <h3>Thông tin đặt hàng</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Họ và tên *</label>
+                    <input id="customerName" type="text" placeholder="Nhập họ tên" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại *</label>
+                    <input id="customerPhone" type="tel" placeholder="Số điện thoại" pattern="[0-9]{10,11}" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Hình thức nhận hàng *</label>
+                    <select id="delivery" required>
+                        <option value="Nhận tại quán">Nhận tại quán</option>
+                        <option value="Giao hàng">Giao hàng</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Địa chỉ nhận hàng (nếu giao hàng)</label>
+                    <input id="address" type="text" placeholder="Nhập địa chỉ nhận hàng">
+                </div>
+
+                <div class="form-group full">
+                    <label>Ghi chú</label>
+                    <textarea id="note" rows="3" placeholder="Ví dụ: Ít đường, ít đá..."></textarea>
+                </div>
+            </div>
+
+            <button class="submit-btn" type="submit">
+                XÁC NHẬN ĐƠN HÀNG
+            </button>
+
+            <div class="order-message" id="orderMessage"></div>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <small>TESTIMONIALS</small>
+            <h2>Cảm nhận khách hàng</h2>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                "Một không gian rất dễ chịu, thức uống thơm ngon
+                và cách phục vụ thân thiện. Đây là nơi tuyệt vời
+                để gặp gỡ bạn bè và thư giãn."
+            </p>
+            <strong>Khách hàng Coffee House</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="container">
+        <div class="section-heading">
+            <small>CONTACT US</small>
+            <h2>Ghé thăm chúng tôi</h2>
+            <p>Chúng tôi luôn chào đón bạn</p>
+        </div>
+
+        <p>📍 Địa chỉ: Phan Thiết, Bình Thuận</p>
+        <p>📞 Điện thoại: 0900 000 000</p>
+        <p>⏰ Giờ mở cửa: 7:00 - 22:00</p>
+        <a class="btn" href="tel:0900000000">GỌI CHO CHÚNG TÔI</a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <strong>COFFEE HOUSE</strong>
+    <p>TASTE THE MOMENT • SHARE THE JOY</p>
+    <p>© 2026 Coffee House. Website mẫu.</p>
+</footer>
+
+<div class="toast" id="toast">Đã thêm sản phẩm vào giỏ hàng!</div>
+
+<script>
+// 1) SAU KHI TRIỂN KHAI GOOGLE APPS SCRIPT, DÁN URL /exec VÀO DÒNG DƯỚI.
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDg4GDmf4lLpIFacoRj_iVWKKeTzQei5tOz9YHJX9eCI6dCxS2P_GLwuNzhTo4cT3BRQ/exec";
+
+const products = [
+    {name:"Cà phê sữa",price:25000},
+    {name:"Latte",price:35000},
+    {name:"Americano",price:30000},
+    {name:"Trà sữa",price:30000},
+    {name:"Trà chanh",price:25000},
+    {name:"Matcha Latte",price:38000}
+];
+
+let cart = [];
+
+function money(value) {
+    return Number(value).toLocaleString("vi-VN") + "đ";
+}
+
+function addToCart(name, price) {
+    const validProduct = products.find(p => p.name === name && p.price === price);
+    if (!validProduct) {
+        alert("Sản phẩm không hợp lệ.");
+        return;
+    }
+    const item = cart.find(p => p.name === name);
+    if (item) item.quantity++;
+    else cart.push({name, price, quantity:1});
+    renderCart();
+    showToast("Đã thêm " + name + " vào giỏ hàng!");
+}
+
+function renderCart() {
+    const area = document.getElementById("cartItems");
+    const totalArea = document.getElementById("cartTotal");
+    const countArea = document.getElementById("cartCount");
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+        area.innerHTML = '<div class="cart-empty">Giỏ hàng đang trống. Hãy chọn món trong thực đơn nhé!</div>';
+    } else {
+        area.innerHTML = cart.map((item,index) => {
+            total += item.price * item.quantity;
+            count += item.quantity;
+            const safeName = item.name.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            return `
+                <div class="cart-item">
+                    <div><strong>${safeName}</strong><small>${money(item.price)} / sản phẩm</small></div>
+                    <div class="quantity-controls">
+                        <button type="button" aria-label="Giảm số lượng" onclick="changeQuantity(${index},-1)">−</button>
+                        <span>${item.quantity}</span>
+                        <button type="button" aria-label="Tăng số lượng" onclick="changeQuantity(${index},1)">+</button>
+                    </div>
+                    <strong>${money(item.price * item.quantity)}</strong>
+                    <button class="remove-btn" type="button" onclick="removeItem(${index})">Xóa</button>
+                </div>`;
+        }).join("");
+    }
+    totalArea.textContent = "Tổng tiền: " + money(total);
+    countArea.textContent = count;
+}
+
+function changeQuantity(index, amount) {
+    if (!cart[index]) return;
+    cart[index].quantity += amount;
+    if (cart[index].quantity <= 0) cart.splice(index,1);
+    renderCart();
+}
+
+function removeItem(index) {
+    if (index < 0 || index >= cart.length) return;
+    cart.splice(index,1);
+    renderCart();
+}
+
+function clearCart() {
+    cart = [];
+    renderCart();
+    showToast("Đã xóa toàn bộ giỏ hàng.");
+}
+
+function goToCart() {
+    document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+}
+
+function filterMenu(category,button) {
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    document.querySelectorAll(".product").forEach(product => {
+        product.style.display = category === "all" || product.dataset.category === category ? "block" : "none";
+    });
+}
+
+let toastTimer;
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"),2500);
+}
+
+const orderForm = document.getElementById("orderForm");
+orderForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    if (cart.length === 0) {
+        alert("Bạn chưa chọn sản phẩm!");
+        goToCart();
+        return;
+    }
+    if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/macros/s/") || GOOGLE_SCRIPT_URL.includes("DAN_URL")) {
+        alert("Website chưa được kết nối Google Apps Script. Hãy dán URL /exec vào GOOGLE_SCRIPT_URL trong file index.html.");
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const delivery = document.getElementById("delivery").value;
+    const address = document.getElementById("address").value.trim();
+    const note = document.getElementById("note").value.trim();
+    if (delivery === "Giao hàng" && !address) {
+        alert("Vui lòng nhập địa chỉ giao hàng!");
+        return;
+    }
+
+    const submitButton = orderForm.querySelector('button[type="submit"]');
+    const result = document.getElementById("orderMessage");
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "ĐANG GỬI ĐƠN...";
+    result.style.display = "block";
+    result.textContent = "Đang gửi yêu cầu đặt hàng. Vui lòng không đóng trang...";
+
+    const payload = {
+        customerName: name,
+        customerPhone: phone,
+        delivery: delivery,
+        address: address,
+        note: note,
+        items: cart.map(item => ({name:item.name, quantity:item.quantity}))
+    };
+
+    try {
+        // text/plain + no-cors tránh yêu cầu preflight của trình duyệt.
+        // Trình duyệt không đọc được phản hồi cross-origin; cần kiểm tra Google Sheets để xác nhận đơn đã vào hệ thống.
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {"Content-Type":"text/plain;charset=utf-8"},
+            body: JSON.stringify(payload)
+        });
+        result.textContent = "Yêu cầu đặt hàng đã được gửi đi. Vui lòng chờ cửa hàng xác nhận qua điện thoại. Nếu bạn là chủ quán, hãy kiểm tra Google Sheets, Gmail và Telegram để xác nhận đơn đã được ghi nhận.";
+        cart = [];
+        renderCart();
+        orderForm.reset();
+    } catch (error) {
+        console.error(error);
+        result.textContent = "Không gửi được yêu cầu do lỗi kết nối. Đơn hàng vẫn còn trong giỏ; hãy kiểm tra mạng và thử lại.";
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+        result.scrollIntoView({behavior:"smooth"});
+    }
+});
+
+renderCart();
+</script>
+
+</body>
+</html>
